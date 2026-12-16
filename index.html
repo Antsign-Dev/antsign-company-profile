@@ -114,7 +114,7 @@ input[type=range]{width:min(320px,70vw);height:44px;accent-color:var(--blue)}
 
 <!-- 1 cover -->
 <style>
-.cover h1{font-size:clamp(52px,9.5vw,128px);line-height:1.25;font-weight:900;padding-top:.1em}
+.cover h1{font-size:clamp(46px,min(9.5vw,12.5vh),128px);line-height:1.25;font-weight:900;padding-top:.1em}
 .card3d{border-radius:26px;overflow:hidden;box-shadow:0 50px 80px -30px rgba(0,36,31,.6);transform:rotateY(-14deg) rotateX(6deg);position:relative}
 .card3d img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .card3d::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
@@ -134,14 +134,14 @@ body.night .hero3d .sg img{filter:drop-shadow(0 0 50px rgba(198,242,33,.9)) drop
 .proof div{background:#00241f;color:#fff;border-radius:16px;padding:8px 16px;font-size:13px;font-weight:400;line-height:1.3}
 .proof b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:800;color:var(--lime)}
 .cover .lead b{font-weight:700}
-.trust{position:absolute;left:0;right:0;bottom:clamp(84px,11.5vh,108px);display:flex;align-items:center;gap:14px;padding-left:max(5vw,20px);z-index:3}
+.trust{grid-column:1/-1;display:flex;align-items:center;gap:14px;position:relative;z-index:3;min-width:0}
 .trust>span{font-size:14px;font-weight:700;white-space:nowrap;color:#00241f}
 .tmq{overflow:hidden;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .tmt{display:flex;gap:10px;width:max-content;animation:tmq 60s linear infinite}
 .tmt i{flex:none;width:96px;height:46px;background:#fff;border-radius:12px;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(0,36,31,.4)}
 .tmt img{max-width:76px;max-height:30px;object-fit:contain}
 @keyframes tmq{to{transform:translateX(-50%)}}
-@media(max-height:760px){.trust{display:none}}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{padding:6px 16px;border-radius:12px;background:var(--card);font-weight:600;box-shadow:0 4px 0 var(--soft)}
 </style>
@@ -150,12 +150,11 @@ body.night .hero3d .sg img{filter:drop-shadow(0 0 50px rgba(198,242,33,.9)) drop
   <div style="display:grid;gap:24px;justify-items:start">
    <span class="kick">Company Profile</span>
    <h1 aria-label="มดงานการป้าย"><span class="ex3" data-split>มดงาน</span><br><span class="ex3 b" data-split>การป้าย</span></h1>
-   <p class="lead">ป้ายหน้าร้านของ <b>Starbucks · The Steak &amp; More · Bonchon · The Coffee Club</b> และแบรนด์ชั้นนำอีกกว่า 78 แบรนด์ ออกแบบ ผลิต และติดตั้งโดยทีมเดียวกัน</p>
    <div class="proof"><div><b><span data-count="21">21</span> ปี</b>ประสบการณ์งานป้าย</div><div><b><span data-count="100">100</span>K+</b>ชิ้นงานส่งมอบแล้ว</div><div><b><span data-count="78">78</span>+</b>แบรนด์ชั้นนำ</div></div>
   </div>
   <div class="hero3d"><div class="bgph"><img data-as="img/r_showroom.jpg" alt="อาคาร The Gallery Showroom มดงานการป้าย ริมถนนกาญจนาภิเษก พร้อมจอ LED หน้าอาคาร"></div><div class="sg"><img data-as="img/sign3d.png" alt="ป้ายกล่องไฟไดคัทรูปมดงาน โลโก้มดงานการป้าย แบบ 3 มิติ"><span class="gl"></span></div><span class="flr"></span></div>
+  <div class="trust"><span>ไว้วางใจโดย</span><div class="tmq"><div class="tmt" id="tmt"></div></div></div>
  </div>
- <div class="trust"><span>ไว้วางใจโดย</span><div class="tmq"><div class="tmt" id="tmt"></div></div></div>
 </section>
 
 <!-- 16 special projects -->
@@ -240,6 +239,54 @@ body.night .hero3d .sg img{filter:drop-shadow(0 0 50px rgba(198,242,33,.9)) drop
   </div>
   <div class="wsum"><b>พิสูจน์แล้ว</b>ด้วยประสบการณ์ 21 ปี และผลงานกับแบรนด์ชั้นนำกว่า 78 แบรนด์</div>
  </div>
+</section>
+
+<!-- 6 showroom -->
+<section class="s c-deep" id="branch" aria-label="โชว์รูม">
+ <div class="bleed"><img data-as="img/r_showroom.jpg" alt="อาคาร The Gallery Showroom มดงานการป้าย ถ่ายมุมสูงริมถนนกาญจนาภิเษก"></div>
+ <div class="side" aria-hidden="true"><span>THE GALLERY SHOWROOM · บางบัวทอง · THE GALLERY SHOWROOM · บางบัวทอง · </span></div>
+ <div class="in"><div class="place hd" style="gap:16px">
+  <span class="chip">Our Branches · Showroom สำนักงานใหญ่</span>
+  <h2>The Gallery Showroom<br><span class="hi">มาดู มาจับ งานจริงก่อนสั่ง</span></h2>
+  <p class="lead">โชว์รูมงานป้าย งานพิมพ์ และจอ LED เต็มระบบ ริมถนนกาญจนาภิเษก เดินดูวัสดุและชิ้นงานจริงได้ก่อนตัดสินใจ</p>
+  <div class="pills"><span><i data-lucide="monitor"></i>จอ LED หน้าอาคาร</span><span><i data-lucide="gem"></i>ดูวัสดุจริง</span><span><i data-lucide="pencil-ruler"></i>ปรึกษาออกแบบ</span></div>
+  <p class="addr">888/46 หมู่ 1 ถ.กาญจนาภิเษก ต.บางบัวทอง อ.บางบัวทอง จ.นนทบุรี 11110</p>
+ </div></div>
+</section>
+
+<!-- 7 factory -->
+<section class="s c-deep" aria-label="โรงงาน">
+ <div class="bleed"><img data-as="img/r_factory.jpg" alt="โรงงานผลิตป้าย มดงานการป้าย และ The101 ที่ไทรน้อย"></div>
+ <div class="side" aria-hidden="true"><span>FACTORY · ไทรน้อย นนทบุรี · FACTORY · ไทรน้อย นนทบุรี · </span></div>
+ <div class="in"><div class="place hd" style="gap:16px">
+  <span class="chip">Factory · ไทรน้อย</span>
+  <h2>ผลิตเองทุกชิ้น<br><span class="hi">ในโรงงานของเรา</span></h2>
+  <p class="lead">คุมคุณภาพได้ตั้งแต่วัสดุชิ้นแรกจนถึงวันติดตั้ง งานจึงตรงแบบและตรงเวลา</p>
+  <div class="pills"><span><i data-lucide="pencil-ruler"></i>ออกแบบ</span><span><i data-lucide="factory"></i>ผลิตเอง</span><span><i data-lucide="badge-check"></i>QC ทุกขั้นตอน</span><span><i data-lucide="hard-hat"></i>ติดตั้ง</span></div>
+  <p class="addr">36/3 หมู่ 6 ทางหลวงชนบท นบ.3017 ต.ขุนศรี อ.ไทรน้อย จ.นนทบุรี 11150</p>
+ </div></div>
+</section>
+
+<!-- 8 branches -->
+<style>
+#bg8 img{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
+#bg8 img.on{opacity:1}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs button{border:2px solid rgba(255,255,255,.4);padding:0;border-radius:12px;overflow:hidden;width:clamp(64px,7vw,92px);aspect-ratio:4/3;opacity:.7;transition:.3s;background:#000}
+.thumbs button[aria-current=true]{border-color:var(--lime);opacity:1;transform:translateY(-4px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+#bside span{transition:opacity .6s}
+</style>
+<section class="s c-deep" id="branches" aria-label="สาขา">
+ <div class="bleed" id="bg8"></div>
+ <div class="side" aria-hidden="true" id="bside"><span></span></div>
+ <div class="in"><div class="place hd" style="gap:14px">
+  <span class="chip">หน้าร้าน 6 สาขา</span>
+  <h2 id="bn"></h2>
+  <p class="addr" id="ba"></p>
+  <div class="pills"><span><i data-lucide="clock"></i><em id="bh" style="font-style:normal"></em></span><span><i data-lucide="phone"></i><em id="bt" style="font-style:normal"></em></span></div>
+  <div class="thumbs" id="thumbs"></div>
+ </div></div>
 </section>
 
 <!-- 4 why choose us -->
@@ -496,54 +543,6 @@ body.night .hero3d .sg img{filter:drop-shadow(0 0 50px rgba(198,242,33,.9)) drop
  </div>
 </section>
 
-<!-- 6 showroom -->
-<section class="s c-deep" id="branch" aria-label="โชว์รูม">
- <div class="bleed"><img data-as="img/r_showroom.jpg" alt="อาคาร The Gallery Showroom มดงานการป้าย ถ่ายมุมสูงริมถนนกาญจนาภิเษก"></div>
- <div class="side" aria-hidden="true"><span>THE GALLERY SHOWROOM · บางบัวทอง · THE GALLERY SHOWROOM · บางบัวทอง · </span></div>
- <div class="in"><div class="place hd" style="gap:16px">
-  <span class="chip">Our Branches · Showroom สำนักงานใหญ่</span>
-  <h2>The Gallery Showroom<br><span class="hi">มาดู มาจับ งานจริงก่อนสั่ง</span></h2>
-  <p class="lead">โชว์รูมงานป้าย งานพิมพ์ และจอ LED เต็มระบบ ริมถนนกาญจนาภิเษก เดินดูวัสดุและชิ้นงานจริงได้ก่อนตัดสินใจ</p>
-  <div class="pills"><span><i data-lucide="monitor"></i>จอ LED หน้าอาคาร</span><span><i data-lucide="gem"></i>ดูวัสดุจริง</span><span><i data-lucide="pencil-ruler"></i>ปรึกษาออกแบบ</span></div>
-  <p class="addr">888/46 หมู่ 1 ถ.กาญจนาภิเษก ต.บางบัวทอง อ.บางบัวทอง จ.นนทบุรี 11110</p>
- </div></div>
-</section>
-
-<!-- 7 factory -->
-<section class="s c-deep" aria-label="โรงงาน">
- <div class="bleed"><img data-as="img/r_factory.jpg" alt="โรงงานผลิตป้าย มดงานการป้าย และ The101 ที่ไทรน้อย"></div>
- <div class="side" aria-hidden="true"><span>FACTORY · ไทรน้อย นนทบุรี · FACTORY · ไทรน้อย นนทบุรี · </span></div>
- <div class="in"><div class="place hd" style="gap:16px">
-  <span class="chip">Factory · ไทรน้อย</span>
-  <h2>ผลิตเองทุกชิ้น<br><span class="hi">ในโรงงานของเรา</span></h2>
-  <p class="lead">คุมคุณภาพได้ตั้งแต่วัสดุชิ้นแรกจนถึงวันติดตั้ง งานจึงตรงแบบและตรงเวลา</p>
-  <div class="pills"><span><i data-lucide="pencil-ruler"></i>ออกแบบ</span><span><i data-lucide="factory"></i>ผลิตเอง</span><span><i data-lucide="badge-check"></i>QC ทุกขั้นตอน</span><span><i data-lucide="hard-hat"></i>ติดตั้ง</span></div>
-  <p class="addr">36/3 หมู่ 6 ทางหลวงชนบท นบ.3017 ต.ขุนศรี อ.ไทรน้อย จ.นนทบุรี 11150</p>
- </div></div>
-</section>
-
-<!-- 8 branches -->
-<style>
-#bg8 img{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
-#bg8 img.on{opacity:1}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs button{border:2px solid rgba(255,255,255,.4);padding:0;border-radius:12px;overflow:hidden;width:clamp(64px,7vw,92px);aspect-ratio:4/3;opacity:.7;transition:.3s;background:#000}
-.thumbs button[aria-current=true]{border-color:var(--lime);opacity:1;transform:translateY(-4px)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-#bside span{transition:opacity .6s}
-</style>
-<section class="s c-deep" id="branches" aria-label="สาขา">
- <div class="bleed" id="bg8"></div>
- <div class="side" aria-hidden="true" id="bside"><span></span></div>
- <div class="in"><div class="place hd" style="gap:14px">
-  <span class="chip">หน้าร้าน 6 สาขา</span>
-  <h2 id="bn"></h2>
-  <p class="addr" id="ba"></p>
-  <div class="pills"><span><i data-lucide="clock"></i><em id="bh" style="font-style:normal"></em></span><span><i data-lucide="phone"></i><em id="bt" style="font-style:normal"></em></span></div>
-  <div class="thumbs" id="thumbs"></div>
- </div></div>
-</section>
-
 <!-- 3 vision -->
 <style>
 .vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -662,7 +661,7 @@ const go=i=>{i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*deck.cli
 let cur=-1;const counted=new Set();
 const here=el=>S[cur]&&S[cur].contains(el);
 const countUp=s=>{if(counted.has(s)||red)return;counted.add(s);s.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1200);el.textContent=Math.round(t*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
-const frame=()=>{const w=deck.clientWidth,x=deck.scrollLeft;S.forEach(s=>{const o=(s.offsetLeft-x)/w,inn=s.querySelector('.in');if(Math.abs(o)<1.2&&!red){inn.style.transform='rotateY('+(-o*28)+'deg) translateZ('+(-Math.abs(o)*220)+'px)';inn.style.opacity=1-Math.abs(o)*.6}else{inn.style.transform='';inn.style.opacity=''}});const i=Math.round(x/w);if(i!==cur){cur=i;S.forEach((s,j)=>s.classList.toggle('live',j===i));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));$('count').textContent=(i+1)+' / '+S.length;$('bar').style.width=((i+1)/S.length*100)+'%';countUp(S[i])}};
+const frame=()=>{const w=deck.clientWidth,x=deck.scrollLeft;S.forEach(s=>{const o=(s.offsetLeft-x)/w,inn=s.querySelector('.in');if(Math.abs(o)<1.2&&!red){inn.style.transform='rotateY('+(-o*28)+'deg) translateZ('+(-Math.abs(o)*220)+'px)';inn.style.opacity=1-Math.abs(o)*.6}else{inn.style.transform='';inn.style.opacity=''}});const i=Math.round(x/w);if(i!==cur){cur=i;S.forEach((s,j)=>s.classList.toggle('live',j===i));refit();[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));$('count').textContent=(i+1)+' / '+S.length;$('bar').style.width=((i+1)/S.length*100)+'%';countUp(S[i])}};
 let tk=0;deck.addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{frame();tk=0})}},{passive:true});
 addEventListener('resize',frame);
 dots.addEventListener('click',e=>{const i=[...dots.children].indexOf(e.target);if(i>-1)go(i)});
@@ -762,6 +761,8 @@ document.fonts&&document.fonts.ready.then(()=>{prep();drawM()});
 if(!red)requestAnimationFrame(loop);
 
 icons();frame();
+function fit(){S.forEach(s=>{const i=s.querySelector(':scope>.in');if(!i)return;i.style.zoom='';const cs=getComputedStyle(s);const av=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const avw=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);i.style.maxHeight='none';const h=i.scrollHeight,w=i.scrollWidth;i.style.maxHeight='';const z=Math.min(1,av/h,avw/Math.max(w,1))*(h>av?.98:1);if(z<.995)i.style.zoom=Math.max(.42,z).toFixed(3)})}
+var fitT;function refit(){clearTimeout(fitT);fitT=setTimeout(fit,120)}addEventListener('resize',refit);document.fonts&&document.fonts.ready.then(fit);addEventListener('load',()=>{fit();setTimeout(fit,800)});document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(fit,450)});fit();
 }
 </script>
 </body>
